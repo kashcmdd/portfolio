@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
+import { TextScrambleDecoder } from './ui/TextScrambleDecoder';
 
 const LINKS = [
   { href: import.meta.env.BASE_URL, label: 'Back to portfolio' },
@@ -13,7 +14,7 @@ const LINKS = [
 // happens on hosts that fall back to index.html instead of serving the static
 // 404.html. Both routes show the same thing so the experience does not depend
 // on how the host is configured.
-export const NotFoundView: React.FC = () => (
+export const NotFoundView: React.FC<{ ready?: boolean }> = ({ ready = true }) => (
   <section
     id="not-found"
     className="relative w-full bg-[#0a0a0a] text-white min-h-screen flex items-center justify-center px-6 py-24"
@@ -53,7 +54,19 @@ export const NotFoundView: React.FC = () => (
         transition={{ duration: 0.6, delay: 0.28, ease: 'easeOut' }}
         className="mt-6 font-mono text-xs text-[#89AACC] break-all"
       >
-        {typeof window !== 'undefined' ? window.location.pathname : ''}
+        {/* The path is the one technical readout on this page, so it is where
+            the decoder belongs. It waits for `ready` because the intro overlay
+            hides the page for up to 1.6s, and `font-mono` is what keeps the
+            glyph churn from reflowing the line. */}
+        {ready ? (
+          <TextScrambleDecoder
+            text={typeof window !== 'undefined' ? window.location.pathname : '/'}
+            duration={900}
+            delay={120}
+          />
+        ) : (
+          <span>{typeof window !== 'undefined' ? window.location.pathname : '/'}</span>
+        )}
       </motion.p>
 
       <motion.nav

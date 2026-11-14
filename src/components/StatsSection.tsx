@@ -1,6 +1,6 @@
 import React from 'react';
-import { motion } from 'motion/react';
 import { Layers, Bot, Terminal, Trophy } from 'lucide-react';
+import { SpotlightCard } from './ui/SpotlightCard';
 
 export const StatsSection: React.FC = () => {
   const stats = [
@@ -37,33 +37,35 @@ export const StatsSection: React.FC = () => {
           {stats.map((stat, idx) => {
             const IconComp = stat.icon;
             return (
-              <motion.div
+              <SpotlightCard
                 key={stat.label}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: idx * 0.1 }}
-                className="liquid-glass panel-accent rounded-3xl p-6 border border-white/10 flex flex-col justify-between"
+                className="liquid-glass panel-accent rounded-3xl border border-white/10"
               >
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-[#89AACC]">
-                    <IconComp className="w-5 h-5" />
+                <div className="p-6 h-full flex flex-col justify-between">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-[#89AACC]">
+                      <IconComp className="w-5 h-5" />
+                    </div>
+                    <span className="text-[11px] font-mono text-neutral-400 uppercase tracking-wider">Metric 0{idx + 1}</span>
                   </div>
-                  <span className="text-[11px] font-mono text-neutral-400 uppercase tracking-wider">Metric 0{idx + 1}</span>
-                </div>
 
-                <div>
-                  <div className="text-4xl sm:text-5xl font-display italic text-white tracking-tight mb-1 accent-text">
-                    {stat.value}
+                  <div>
+                    <div className="text-4xl sm:text-5xl font-display italic text-white tracking-tight mb-1 accent-text">
+                      {stat.value}
+                    </div>
+                    <div className="text-sm font-body font-semibold text-white mb-1">
+                      {stat.label}
+                    </div>
+                    <p className="text-xs font-body font-light text-neutral-400 leading-relaxed">
+                      {stat.description}
+                    </p>
                   </div>
-                  <div className="text-sm font-body font-semibold text-white mb-1">
-                    {stat.label}
-                  </div>
-                  <p className="text-xs font-body font-light text-neutral-400 leading-relaxed">
-                    {stat.description}
-                  </p>
                 </div>
-              </motion.div>
+              </SpotlightCard>
             );
           })}
         </div>

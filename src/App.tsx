@@ -426,7 +426,10 @@ export default function App() {
         </>
       )}
 
-      {unknownRoute && <NotFoundView />}
+      {/* The intro overlay covers the page, so anything that animates on mount
+          would play behind it and be over before the page is visible. `ready`
+          holds the 404's decode until the overlay is gone. */}
+      {unknownRoute && <NotFoundView ready={!isLoading} />}
     </div>
   );
 }
