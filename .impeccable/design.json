@@ -263,7 +263,7 @@
       "kind": "card",
       "refersTo": "panel-glass",
       "description": "The recurring translucent surface for cards and dialogs.",
-      "html": "<div class=\"ds-panel\"><p class=\"ds-panel-title\">Rainbow Leaderboard</p><p class=\"ds-panel-body\">A Discord leaderboard with a real API and a public dashboard.</p></div>",
+      "html": "<div class=\"ds-panel\"><p class=\"ds-panel-title\">Vantage</p><p class=\"ds-panel-body\">A Glicko-2 ladder for Rainbow Six communities with a public dashboard.</p></div>",
       "css": ".ds-panel { background: rgba(255,255,255,0.03); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; box-shadow: inset 0 1px 1px rgba(255,255,255,0.1); padding: 24px; color: hsl(var(--text)); font-family: Inter, system-ui, sans-serif; } .ds-panel-title { font-family: 'Instrument Serif', serif; font-size: 1.75rem; line-height: 1.1; margin: 0 0 8px; } .ds-panel-body { color: #878787; font-size: 0.9375rem; line-height: 1.6; margin: 0; }"
     },
     {

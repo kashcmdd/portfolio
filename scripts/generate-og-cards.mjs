@@ -29,9 +29,9 @@ const projectDir = path.join(publicDir, 'og', 'projects');
 const PROJECTS = [
   {
     id: 'rainbow-leaderboard',
-    title: 'Rainbow Leaderboard',
+    title: 'Vantage',
     category: 'Competitive Ladder Platform',
-    subtitle: 'ELO-ranked Rainbow Six Siege ladder with tournaments, seasons and Discord auth.',
+    subtitle: 'Glicko-2 ladder for Rainbow Six communities, with tournaments, seasons and Discord auth.',
     image: 'rainbow-leaderboard.webp',
     tags: ['Python 3.12', 'FastAPI', 'PostgreSQL', 'Discord OAuth2'],
   },
@@ -126,7 +126,7 @@ const siteCard = () => `<!doctype html>
   <p class="stack">discord.js &middot; React &middot; TypeScript &middot; Node.js &middot; PostgreSQL</p>
   <div class="foot">
     <span>kashcmdd.github.io/portfolio</span>
-    <span>Nebula &middot; Rainbow Leaderboard &middot; Melon</span>
+    <span>Nebula &middot; Vantage &middot; Melon</span>
   </div>
 </div></body></html>`;
 

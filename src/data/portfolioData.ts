@@ -186,12 +186,12 @@ export const discordPresenceData = {
 export const projectsData: Project[] = [
   {
     id: "rainbow-leaderboard",
-    title: "Rainbow Leaderboard",
+    title: "Vantage",
     kind: "Web",
     category: "Competitive Ladder Platform",
-    subtitle: "ELO-Ranked Rainbow Six Siege Ladder with Tournaments, Seasons & Discord Auth",
+    subtitle: "Glicko-2 Ladder for Rainbow Six Communities with Tournaments, Seasons & Discord Auth",
     outcome: "Replaces ad-hoc spreadsheet ladders with a self-hosted, audited ranking platform a community can run itself.",
-    description: "A self-hosted competitive ranking platform for Rainbow Six Siege communities. Runs a Glicko-style ELO engine with provisional ratings, margin-of-victory weighting and inactivity decay across 1v1 through 5v5 formats, wrapped in a season and tournament system with visual bracket generation. Players authenticate through Discord OAuth2 with granular admin roles, and 41 hand-built SVG rank icons carry the leaderboard from Bronze through Champion. Ships with an admin panel (CSV bulk import, match editing, audit log), one-click CSV/JSON export, and a pytest suite.",
+    description: "A self-hosted competitive ladder for Rainbow Six communities. Runs a Glicko-2 engine, shown as ELO, with provisional ratings, margin-of-victory weighting and inactivity decay across 1v1 through 5v5 formats, wrapped in a season and tournament system with visual bracket generation. Players authenticate through Discord OAuth2 with granular admin roles, and 41 hand-built SVG rank icons carry the leaderboard from Bronze through Champion. Ships with an admin panel (CSV bulk import, match editing, audit log), one-click CSV/JSON export, and a pytest suite.",
     image: asset("rainbow-leaderboard.webp"),
     tags: ["Python 3.12", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "Jinja2", "Tailwind CSS", "Discord OAuth2", "APScheduler", "Docker"],
     githubUrl: "https://github.com/kashcmdd/rainbow-leaderboard",
@@ -663,7 +663,7 @@ const { default: Hls } = await import('hls.js');`,
     content: [
       {
         type: "paragraph",
-        text: "ScriptForge stores its users, scripts and version history in a single SQLite file through better-sqlite3. Rainbow Leaderboard runs Postgres 16 through an async driver. Same person, same week, opposite decisions, and neither one is wrong.",
+        text: "ScriptForge stores its users, scripts and version history in a single SQLite file through better-sqlite3. Vantage runs Postgres 16 through an async driver. Same person, same week, opposite decisions, and neither one is wrong.",
       },
       { type: "heading", text: "What ScriptForge gets from a file" },
       {
@@ -693,7 +693,7 @@ const { default: Hls } = await import('hls.js');`,
       { type: "heading", text: "What forced Postgres" },
       {
         type: "paragraph",
-        text: "Rainbow Leaderboard has scheduled work. A daily decay job walks every stale rating, writes an audit row for each one, recalculates exclusive top positions, and commits twice. Meanwhile the leaderboard, player profile and stats endpoints are all being read. That is concurrent writers against readers, and it is the exact workload SQLite is worst at.",
+        text: "Vantage has scheduled work. A daily decay job walks every stale rating, writes an audit row for each one, recalculates exclusive top positions, and commits twice. Meanwhile the leaderboard, player profile and stats endpoints are all being read. That is concurrent writers against readers, and it is the exact workload SQLite is worst at.",
       },
       {
         type: "code",
@@ -1022,7 +1022,7 @@ export const statsData: StatMetric[] = [
     value: '41',
     label: 'Hand-Built Rank Icons',
     description:
-      'The full Bronze-to-Champion ladder, drawn as SVG for the Rainbow Leaderboard.',
+      'The full Bronze-to-Champion ladder, drawn as SVG for Vantage.',
   },
 ];
 
