@@ -64,8 +64,13 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({
 
   return (
     <footer id="contact" className="relative w-full bg-[#0a0a0a] text-white overflow-hidden pt-20 pb-10">
-      {/* Background HLS Video (Vertically flipped) */}
-      <HlsVideoBackground flipVertical />
+      {/* Background video, vertically flipped. Local copy, ~118 kB, so the
+          footer backdrop costs less than the old poster frame did. */}
+      <HlsVideoBackground
+        flipVertical
+        fallbackSource={`${import.meta.env.BASE_URL}video/footer.mp4`}
+        poster={`${import.meta.env.BASE_URL}video/footer.jpg`}
+      />
 
       {/* Dark overlay */}
       <div className="absolute inset-0 bg-black/50 z-[1] pointer-events-none" />

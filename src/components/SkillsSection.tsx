@@ -156,9 +156,11 @@ export const SkillsSection: React.FC = () => {
       id="skills"
       className="relative w-full min-h-screen bg-[#0a0a0a] text-white overflow-hidden flex flex-col justify-between py-24"
     >
-      {/* Background Video */}
+      {/* Background Video. Self-hosted and re-encoded: the clip this replaced was
+          a 20.7 MB remote mp4, and the HLS source above it was never public. */}
       <HlsVideoBackground
-        fallbackSource="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260418_094631_d30ab262-45ee-4b7d-99f3-5d5848c8ef13.mp4"
+        fallbackSource={`${import.meta.env.BASE_URL}video/skills.mp4`}
+        poster={`${import.meta.env.BASE_URL}video/skills.jpg`}
       />
 
       {/* Dark overlay for text readability */}

@@ -188,6 +188,23 @@ export interface ExperienceEntry {
 }
 
 /**
+ * One card in the metrics band.
+ *
+ * The figures live here rather than in the component because they are content,
+ * and because the rule in PRODUCT.md is that every metric is a real figure
+ * carried verbatim. A number typed straight into JSX drifts away from the work
+ * it describes and cannot be reviewed next to the project it counts.
+ */
+export interface StatMetric {
+  /** Lucide icon name, mapped to a component where the card is rendered. */
+  icon: 'layers' | 'bot' | 'terminal' | 'trophy';
+  /** Display figure, e.g. "70+". */
+  value: string;
+  label: string;
+  description: string;
+}
+
+/**
  * A quote from a real person. The array ships empty and the section renders
  * nothing until it is filled: a portfolio that invents praise is worse than one
  * that admits it has none yet.

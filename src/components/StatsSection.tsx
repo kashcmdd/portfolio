@@ -1,41 +1,26 @@
 import React from 'react';
-import { Layers, Bot, Terminal, Trophy } from 'lucide-react';
+import { Layers, Bot, Terminal, Trophy, type LucideIcon } from 'lucide-react';
 import { SpotlightCard } from './ui/SpotlightCard';
+import { statsData } from '../data/portfolioData';
+import type { StatMetric } from '../types';
+
+// The content file stores the icon as a name so it stays data: a React component
+// in portfolioData.ts would drag the icon set into any consumer that only wants
+// the numbers (including the build scripts).
+const ICONS: Record<StatMetric['icon'], LucideIcon> = {
+  layers: Layers,
+  bot: Bot,
+  terminal: Terminal,
+  trophy: Trophy,
+};
 
 export const StatsSection: React.FC = () => {
-  const stats = [
-    {
-      icon: Layers,
-      value: "6",
-      label: "Deep Case Studies",
-      description: "Long-form write-ups on the systems, choices and trade-offs behind each build.",
-    },
-    {
-      icon: Bot,
-      value: "70+",
-      label: "Nebula AI Tools",
-      description: "A DeepSeek-backed tool layer that can read and change a live Discord server.",
-    },
-    {
-      icon: Terminal,
-      value: "25+",
-      label: "Music Bot Commands",
-      description: "Queue, filters, lyrics, playlists and tiered playback behind one Lavalink pipeline.",
-    },
-    {
-      icon: Trophy,
-      value: "41",
-      label: "Hand-Built Rank Icons",
-      description: "The full Bronze-to-Champion ladder, drawn as SVG for the Rainbow Leaderboard.",
-    },
-  ];
-
   return (
     <section className="relative w-full bg-[#0a0a0a] text-white py-16 px-6 md:px-12 lg:px-16 overflow-hidden border-y border-white/5">
       <div className="max-w-[1200px] mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {stats.map((stat, idx) => {
-            const IconComp = stat.icon;
+          {statsData.map((stat, idx) => {
+            const IconComp = ICONS[stat.icon];
             return (
               <SpotlightCard
                 key={stat.label}

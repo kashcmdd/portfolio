@@ -737,6 +737,21 @@ const projectJsonLd = (project, canonical) =>
     keywords: (project.tags || []).join(', '),
   }).replace(/</g, '\\u003c');
 
+// Breadcrumbs are what turns a deep page in a search result into
+// "kashcmdd.github.io › Journal › Bundle splitting" instead of a bare URL. The
+// trail has to mirror the visible `.top` line on each page, or it is a lie.
+const breadcrumbJsonLd = (trail) =>
+  JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: crumb.name,
+      item: crumb.url,
+    })),
+  }).replace(/</g, '\\u003c');
+
 // The index is a list of the project pages, so it gets a CollectionPage whose
 // hasPart mirrors the visible cards. The site og-image stands in here: the index
 // has no cover of its own, and a crawler will not chase a page that lacks one.
@@ -810,6 +825,11 @@ function projectPage(project, base, all) {
     <meta name="twitter:image:alt" content="${esc(project.title)}" />
     <style>${cssFor('../../')}</style>
     <script type="application/ld+json">${projectJsonLd(project, canonical)}</script>
+    <script type="application/ld+json">${breadcrumbJsonLd([
+      { name: 'KashhCMD', url: `${SITE_ORIGIN}${base}` },
+      { name: 'Projects', url: `${SITE_ORIGIN}${base}projects/` },
+      { name: project.title, url: canonical },
+    ])}</script>
   </head>
   <body>
     <div class="top"><a href="../../">KashhCMD</a> / Projects</div>
@@ -949,6 +969,11 @@ function articlePage(entry, base, all) {
     <style>${cssFor('../../')}</style>
     <style>${PRISM_TOKEN_CSS}</style>
     <script type="application/ld+json">${jsonLd(entry, canonical, published)}</script>
+    <script type="application/ld+json">${breadcrumbJsonLd([
+      { name: 'KashhCMD', url: `${SITE_ORIGIN}${base}` },
+      { name: 'Journal', url: `${SITE_ORIGIN}${base}journal/` },
+      { name: entry.title, url: canonical },
+    ])}</script>
   </head>
   <body>
     <div class="top"><a href="../../">KashhCMD</a> / Journal</div>
@@ -1299,6 +1324,24 @@ const RESUME_CSS = `
   }
 `;
 
+// The resume used to be the one generated page with no structured data. A
+// ProfilePage around a Person whose knowsAbout is the same skill list the page
+// prints keeps crawlers and assistants reading the facts a human reads.
+const resumeJsonLd = ({ details, skills, base }) =>
+  JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    mainEntity: {
+      '@type': 'Person',
+      name: details.name,
+      jobTitle: details.title,
+      description: details.bio,
+      url: `${SITE_ORIGIN}${base}`,
+      sameAs: [details.githubUrl, details.discord].filter(Boolean),
+      knowsAbout: skills.map((skill) => skill.name),
+    },
+  }).replace(/</g, '\\u003c');
+
 function resumePage({ skills, projects, details }, base) {
   const canonical = `${SITE_ORIGIN}${base}resume/`;
   const skillGroups = Array.from(new Set(skills.map((s) => s.category))).map((category) => ({
@@ -1320,6 +1363,7 @@ function resumePage({ skills, projects, details }, base) {
     type: 'profile',
   })}
     <style>${RESUME_CSS}</style>
+    <script type="application/ld+json">${resumeJsonLd({ details, skills, base })}</script>
   </head>
   <body>
     <div class="top">
@@ -1555,11 +1599,20 @@ function privacyPage(base) {
         <code>localStorage</code> so the banner knows not to ask again; clearing site data resets it.
       </p>
 
-      <h2>Contact form</h2>
+      <h2>Contact</h2>
       <p>
-        The contact form posts your name, email address and message to
+        The in-page message form is currently switched off while its endpoint is replaced, so it is
+        not rendered and nothing you type into it could be sent anywhere. While it is off, contact
+        happens through
+        <a href="https://discord.com/users/1415420243836407878" target="_blank" rel="noopener noreferrer">Discord</a>
+        or
+        <a href="https://github.com/kashcmdd" target="_blank" rel="noopener noreferrer">GitHub</a>,
+        which are governed by their own privacy policies.
+      </p>
+      <p>
+        When the form returns it posts your name, email address and message to
         <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Formspree</a>,
-        which forwards the message to me. Nothing is sent until you submit the form, and Formspree's
+        which forwards the message to me. Nothing is sent until you submit it, and Formspree's
         privacy policy applies to that transfer.
       </p>
 
@@ -1574,16 +1627,17 @@ function privacyPage(base) {
       <h2>Newsletter</h2>
       <p>
         If the newsletter is enabled, subscribing posts your email address to
-        <a href="https://buttondown.com/privacy" target="_blank" rel="noopener noreferrer">Buttondown</a>.
+        <a href="https://buttondown.com/legal/privacy" target="_blank" rel="noopener noreferrer">Buttondown</a>.
         It uses double opt-in and every issue carries an unsubscribe link. The form is currently
         disabled.
       </p>
 
       <h2>Images, video and fonts</h2>
       <p>
-        Fonts, the avatar, project covers, journal covers and the social cards are served from this
-        site. The ambient video backgrounds stream from CloudFront and Mux; those services see the
-        request your browser makes for the video, as any host would.
+        Fonts, the avatar, project covers, journal covers, the social cards and both ambient video
+        backgrounds are served from this site, so no image or video request leaves for a third-party
+        host. The only other requests the page can make are the ones described above, and each of
+        them needs you to press something first.
       </p>
 
       <h2>On your device</h2>
@@ -1595,7 +1649,7 @@ function privacyPage(base) {
 
       <h2>Questions</h2>
       <p>
-        The contact form is the quickest way to reach me:
+        Discord and GitHub are the quickest ways to reach me:
         <a href="${esc(`${base}#contact`)}">go to contact</a>.
       </p>
       <div class="links">
@@ -1628,8 +1682,9 @@ identifiers. Declining or closing the banner loads nothing. The choice is kept i
 
 ## Contact form
 
-The form posts your name, email address and message to Formspree, which forwards it. Nothing is
-sent until you submit the form.
+The in-page form is currently switched off while its endpoint is replaced, so it is not rendered.
+While it is off, contact happens through Discord or GitHub. When the form returns it posts your name,
+email address and message to Formspree, which forwards it; nothing is sent until you submit the form.
 
 ## Discord status
 
@@ -1643,8 +1698,8 @@ every issue). The form is currently disabled.
 
 ## Media
 
-Fonts, the avatar, project covers, journal covers and social cards are served from this site. Ambient
-video streams from CloudFront and Mux.
+Fonts, the avatar, project covers, journal covers, social cards and both ambient videos are served
+from this site, so no image or video request leaves for a third-party host.
 
 ## On your device
 
@@ -1727,25 +1782,49 @@ function usesPage({ skills, details }, base) {
 `;
 }
 
-function sitemapXml(base, entries, projects = []) {
+// `period` on the timeline is a real month taken from the work itself, so it is
+// the honest lastmod for a project page. The sitemap used to stamp every URL
+// with the build date, which told crawlers all eighteen pages changed on every
+// deploy — both untrue and a reason for them to stop trusting the field.
+const MONTH_INDEX = {
+  Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06',
+  Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12',
+};
+
+const monthIso = (period) => {
+  const match = String(period ?? '').match(/^([A-Z][a-z]{2})\s+(\d{4})$/);
+  return match && MONTH_INDEX[match[1]] ? `${match[2]}-${MONTH_INDEX[match[1]]}-01` : null;
+};
+
+function sitemapXml(base, entries, projects = [], experience = []) {
   const today = new Date().toISOString().slice(0, 10);
+  const latest = (dates) => [...dates].filter(Boolean).sort().at(-1) || today;
+  const periodById = Object.fromEntries(
+    experience.filter((entry) => entry.projectId).map((entry) => [entry.projectId, entry.period])
+  );
+  const entryDates = entries.map((entry) => toIso(entry.date));
+  const projectDates = projects.map((project) => monthIso(periodById[project.id]));
+  const siteDate = latest([...entryDates, ...projectDates]);
+  const journalDate = latest(entryDates);
+  const projectsDate = latest(projectDates);
+
   const urls = [
-    { loc: `${SITE_ORIGIN}${base}`, lastmod: today, priority: '1.0' },
-    { loc: `${SITE_ORIGIN}${base}journal/`, lastmod: today, priority: '0.8' },
-    ...entries.map((entry) => ({
+    { loc: `${SITE_ORIGIN}${base}`, lastmod: siteDate, priority: '1.0' },
+    { loc: `${SITE_ORIGIN}${base}journal/`, lastmod: journalDate, priority: '0.8' },
+    ...entries.map((entry, index) => ({
       loc: `${SITE_ORIGIN}${base}journal/${entry.id}/`,
-      lastmod: toIso(entry.date) || today,
+      lastmod: entryDates[index] || today,
       priority: '0.7',
     })),
-    { loc: `${SITE_ORIGIN}${base}projects/`, lastmod: today, priority: '0.8' },
-    ...projects.map((project) => ({
+    { loc: `${SITE_ORIGIN}${base}projects/`, lastmod: projectsDate, priority: '0.8' },
+    ...projects.map((project, index) => ({
       loc: `${SITE_ORIGIN}${base}projects/${project.id}/`,
-      lastmod: today,
+      lastmod: projectDates[index] || projectsDate,
       priority: '0.7',
     })),
-    { loc: `${SITE_ORIGIN}${base}resume/`, lastmod: today, priority: '0.6' },
-    { loc: `${SITE_ORIGIN}${base}uses/`, lastmod: today, priority: '0.6' },
-    { loc: `${SITE_ORIGIN}${base}privacy/`, lastmod: today, priority: '0.3' },
+    { loc: `${SITE_ORIGIN}${base}resume/`, lastmod: siteDate, priority: '0.6' },
+    { loc: `${SITE_ORIGIN}${base}uses/`, lastmod: siteDate, priority: '0.6' },
+    { loc: `${SITE_ORIGIN}${base}privacy/`, lastmod: siteDate, priority: '0.3' },
   ];
 
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -2084,7 +2163,7 @@ try {
   console.log(`  404.html  static-host not-found page -> dist/`);
   await writeFile(
     path.join(dist, 'sitemap.xml'),
-    sitemapXml(base, journalEntriesData, projectsData)
+    sitemapXml(base, journalEntriesData, projectsData, experienceData)
   );
 
   console.log(`\n${journalEntriesData.length} article pages + journal index -> dist/journal/`);

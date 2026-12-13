@@ -25,7 +25,8 @@ contact: the site is evidence, not a brochure.
 ## Positioning
 
 The portfolio is itself the proof. It is a hand-built, statically generated
-React site with real engineering behind the surface — HLS video backdrops,
+React site with real engineering behind the surface — self-hosted video
+backdrops,
 generated journal pages, RSS, OG art, Playwright and axe checks — rather than a
 themed template with a project list.
 
