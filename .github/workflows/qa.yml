@@ -19,6 +19,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # The deploy workflow ran this and nothing else did, so a type error in a
+      # Playwright spec reached main and only failed after the merge. The check
+      # belongs where the pull request is.
+      - run: npm run lint
       # The tests read dist/, so the static build has to exist first.
       - run: npm run build
       - run: npx playwright install --with-deps chromium
