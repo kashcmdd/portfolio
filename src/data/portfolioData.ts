@@ -1036,7 +1036,7 @@ export const statsData: StatMetric[] = [
 export const currentlyBuildingData: CurrentlyBuilding = {
   name: 'KashhCMD Portfolio',
   description:
-    'Refreshed share cards, a privacy page and a full-screen mobile menu are live; the staged major dependency upgrades are next.',
+    'The dependency set is current and every external link is checked weekly; the journal is the next thing to grow.',
   status: 'In progress',
 };
 
@@ -1045,6 +1045,21 @@ export const currentlyBuildingData: CurrentlyBuilding = {
  * changes worth a stranger's attention, newest first, and keep the dates real.
  */
 export const recentWorkData: RecentWork[] = [
+  {
+    date: 'Dec 2026',
+    title: 'Weekly external-link check',
+    kind: 'Fix',
+  },
+  {
+    date: 'Dec 2026',
+    title: 'Self-hosted video backdrops',
+    kind: 'Refactor',
+  },
+  {
+    date: 'Dec 2026',
+    title: 'Vite 8 and Motion 15',
+    kind: 'Refactor',
+  },
   {
     date: 'Nov 2026',
     title: 'Opt-in Discord presence',
