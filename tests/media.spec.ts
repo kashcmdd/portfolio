@@ -18,7 +18,7 @@ const REMOTE_MEDIA = /(stream\.mux\.com|cloudfront\.net)/;
 test('ambient videos come from local files and no dead stream is requested', async ({
   page,
 }) => {
-  const remote = [];
+  const remote: string[] = [];
   page.on('request', (request) => {
     if (REMOTE_MEDIA.test(request.url())) remote.push(request.url());
   });
@@ -31,10 +31,13 @@ test('ambient videos come from local files and no dead stream is requested', asy
   await page.waitForTimeout(1500);
 
   const videos = await page.locator('video').evaluateAll((elements) =>
-    elements.map((video) => ({
-      currentSrc: video.currentSrc || video.getAttribute('src') || '',
-      poster: video.getAttribute('poster') || '',
-    }))
+    elements.map((element) => {
+      const video = element as HTMLVideoElement;
+      return {
+        currentSrc: video.currentSrc || video.getAttribute('src') || '',
+        poster: video.getAttribute('poster') || '',
+      };
+    })
   );
 
   expect(videos.length).toBeGreaterThanOrEqual(2);
@@ -49,7 +52,7 @@ test('ambient videos come from local files and no dead stream is requested', asy
 
 test('reduced motion keeps the still frame and requests no video', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  const videoRequests = [];
+  const videoRequests: string[] = [];
   page.on('request', (request) => {
     if (request.resourceType() === 'media') videoRequests.push(request.url());
   });

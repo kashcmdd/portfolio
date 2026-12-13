@@ -39,7 +39,7 @@ test('project dialog', async ({ page }) => {
 
 test('journal dialog', async ({ page }) => {
   await openLanding(page);
-  await page.getByRole('button', { name: /Read journal entry:/ }).first().click();
+  await page.getByRole('button', { name: /Open journal entry/ }).first().click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await expectNoBlocking(page);
 });

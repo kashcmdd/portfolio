@@ -190,7 +190,6 @@ export const SelectedWorksSection: React.FC<SelectedWorksSectionProps> = ({
                 onKeyDown={activateOnKey(() => onSelectProject(project))}
                 role="button"
                 tabIndex={0}
-                aria-label={`${project.category}: ${project.title} — open case study`}
                 className={`${colClass} group relative bg-[#141414] border border-neutral-800/80 rounded-3xl overflow-hidden cursor-pointer shadow-xl transition-all duration-500 hover:border-neutral-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] ${project.aspectRatio} md:aspect-auto ${isHero ? 'md:h-[520px]' : 'md:h-[420px]'}`}
               >
                     {/* Background Image */}
@@ -275,6 +274,12 @@ export const SelectedWorksSection: React.FC<SelectedWorksSectionProps> = ({
             </div>
           )}
                 </div>
+                {/* The card is the button, so its name comes from its content.
+                    An aria-label here would have to repeat every visible line —
+                    the category, the title, the decision — and WCAG 2.5.3 says
+                    the visible text must be in the name. The action is added on
+                    top of the content instead. */}
+                <span className="sr-only">Open {project.title} case study</span>
               </motion.div>
             );
           })}

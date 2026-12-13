@@ -21,7 +21,7 @@ import {defineConfig, type Plugin} from 'vite';
 // dev, Vite already serves manifest.json and sw.js from public/, and the
 // build-hash rewrite only matters for a real deploy.
 function devStaticArtifacts(): Plugin {
-  const dist = path.resolve(__dirname, 'dist');
+  const dist = path.resolve(import.meta.dirname, 'dist');
   const scripts = [
     'generate-journal-pages.mjs',
     'generate-rss.mjs',
@@ -53,7 +53,7 @@ function devStaticArtifacts(): Plugin {
     (generated ??= new Promise<void>((resolve, reject) => {
       try {
         for (const script of scripts) {
-          execFileSync(process.execPath, [path.join(__dirname, 'scripts', script)], {
+          execFileSync(process.execPath, [path.join(import.meta.dirname, 'scripts', script)], {
             stdio: 'ignore',
           });
         }
@@ -113,8 +113,8 @@ function devStaticArtifacts(): Plugin {
       // does not keep serving the document that was generated on its first
       // request. Editing the generators or the portfolio data drops the cached
       // result and the next request regenerates it — no server restart.
-      const scriptsRoot = path.join(__dirname, 'scripts');
-      const watchedSources = [scriptsRoot, path.join(__dirname, 'src', 'data', 'portfolioData.ts')];
+      const scriptsRoot = path.join(import.meta.dirname, 'scripts');
+      const watchedSources = [scriptsRoot, path.join(import.meta.dirname, 'src', 'data', 'portfolioData.ts')];
       server.watcher.add(watchedSources);
       const invalidate = (file: string) => {
         const changed = path.resolve(file);
@@ -135,7 +135,7 @@ export default defineConfig(() => {
     plugins: [react(), tailwindcss(), devStaticArtifacts()],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     build: {

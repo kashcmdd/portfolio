@@ -100,7 +100,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ onSelectPr
                     onClick={() => onSelectProject(project)}
                     onKeyDown={activateOnKey(() => onSelectProject(project))}
                     className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#141414] px-4 py-2 text-xs font-body font-medium text-white transition-colors hover:bg-[#1f1f1f] hover:border-white/20 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
-                    aria-label={`Open case study: ${entry.title}`}
+                    aria-label={`View case study: ${entry.title}`}
                   >
                     <span>View case study</span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-neutral-300" aria-hidden="true" />
