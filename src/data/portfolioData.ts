@@ -6,6 +6,7 @@ import {
   RecentWork,
   Architecture,
   ExperienceEntry,
+  StatMetric,
   Testimonial,
 } from '../types';
 
@@ -984,6 +985,46 @@ if (match) openEntry(match[1]);`,
 ];
 
 
+
+/**
+ * The metrics band directly under the hero.
+ *
+ * Every figure here counts something that exists in this file or in the
+ * projects it describes: the six case studies, Nebula's tool layer, the music
+ * bot's command surface and the rank ladder's icons. Keep them traceable — a
+ * stat that cannot be pointed at is the one kind of copy this site does not
+ * ship.
+ */
+export const statsData: StatMetric[] = [
+  {
+    icon: 'layers',
+    value: '6',
+    label: 'Deep Case Studies',
+    description:
+      'Long-form write-ups on the systems, choices and trade-offs behind each build.',
+  },
+  {
+    icon: 'bot',
+    value: '70+',
+    label: 'Nebula AI Tools',
+    description:
+      'A DeepSeek-backed tool layer that can read and change a live Discord server.',
+  },
+  {
+    icon: 'terminal',
+    value: '25+',
+    label: 'Music Bot Commands',
+    description:
+      'Queue, filters, lyrics, playlists and tiered playback behind one Lavalink pipeline.',
+  },
+  {
+    icon: 'trophy',
+    value: '41',
+    label: 'Hand-Built Rank Icons',
+    description:
+      'The full Bronze-to-Champion ladder, drawn as SVG for the Rainbow Leaderboard.',
+  },
+];
 
 /**
  * The one line of work in progress shown under the hero. This is the only field

@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "check:static": "node scripts/check-static-output.mjs",
+    "check:links": "node scripts/check-links.mjs",
     "assets:og": "node scripts/generate-og-cards.mjs",
     "assets:covers": "node scripts/generate-project-covers.mjs",
     "lint": "tsc --noEmit",
