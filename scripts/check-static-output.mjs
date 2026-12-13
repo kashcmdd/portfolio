@@ -86,14 +86,24 @@ for (const group of ['journal', 'projects']) {
   const pages = (await readdir(dir, { withFileTypes: true }))
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name);
-  if (pages.length === 0) failures.push(`${group}/ has no pages inside it`);
-  await Promise.all(pages.map((page) => requireRoute(`${group}/${page}`)));
+  // A renamed project leaves a redirect stub behind: a meta refresh with a
+  // canonical and noindex, so already-shared links keep working. It is not a
+  // content page, so it is not asked to have an .md mirror, a social card or a
+  // banner.
+  const contentPages = [];
+  for (const page of pages) {
+    const html = await readFile(path.join(dir, page, 'index.html'), 'utf8').catch(() => '');
+    if (/http-equiv="refresh"/i.test(html)) continue;
+    contentPages.push(page);
+  }
+  if (contentPages.length === 0) failures.push(`${group}/ has no pages inside it`);
+  await Promise.all(contentPages.map((page) => requireRoute(`${group}/${page}`)));
 
   // A project without a raster social card shares as a blank rectangle on most
   // platforms; SVG was the specific trap this check exists to keep shut.
   if (group === 'projects') {
     await Promise.all(
-      pages.map(async (page) => {
+      contentPages.map(async (page) => {
         await requireFile(`og/projects/${page}.jpg`);
         const html = await readFile(path.join(dist, group, page, 'index.html'), 'utf8').catch(
           () => ''

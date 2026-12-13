@@ -773,6 +773,30 @@ const projectsIndexJsonLd = (projects, base) =>
 // modal is not linkable, not quotable and not readable by anything that is not a
 // browser. Same reasoning as the article pages: one URL per project, plain HTML,
 // no JavaScript, so a recruiter can paste a link and it just works.
+// Project ids are URLs, and one of them changed when the ladder became Vantage.
+// A static host cannot answer 301, so the old path keeps a real page: a meta
+// refresh for the browser, a canonical so crawlers consolidate onto the new URL,
+// and noindex so the stub does not compete with the page it points at. Nothing
+// links here; it exists only for links that were already shared.
+const LEGACY_PROJECT_PAGES = {
+  'rainbow-leaderboard': { id: 'vantage', title: 'Vantage' },
+};
+
+const redirectPage = ({ id, title }, base) => `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Moved — KashhCMD</title>
+    <link rel="canonical" href="${SITE_ORIGIN}${base}projects/${id}/" />
+    <meta name="robots" content="noindex, follow" />
+    <meta http-equiv="refresh" content="0; url=../${id}/" />
+  </head>
+  <body>
+    <p>This case study moved to <a href="../${id}/">${esc(title)}</a>.</p>
+  </body>
+</html>
+`;
+
 function projectPage(project, base, all) {
   const canonical = `${SITE_ORIGIN}${base}projects/${project.id}/`;
   // SVG placeholders are fine in the page, but social crawlers do not render
@@ -2098,6 +2122,12 @@ try {
       );
       await writeFile(path.join(dir, 'index.md'), projectMarkdown(project, base));
       console.log(`  projects/${project.id}/  ${project.title}`);
+    }
+    for (const [from, to] of Object.entries(LEGACY_PROJECT_PAGES)) {
+      const dir = path.join(dist, 'projects', from);
+      await mkdir(dir, { recursive: true });
+      await writeFile(path.join(dir, 'index.html'), redirectPage(to, base));
+      console.log(`  projects/${from}/  -> ${to.id}`);
     }
     await mkdir(path.join(dist, 'projects'), { recursive: true });
     await writeFile(

@@ -28,11 +28,11 @@ const projectDir = path.join(publicDir, 'og', 'projects');
 // quietly ship without one.
 const PROJECTS = [
   {
-    id: 'rainbow-leaderboard',
+    id: 'vantage',
     title: 'Vantage',
     category: 'Competitive Ladder Platform',
     subtitle: 'Glicko-2 ladder for Rainbow Six communities, with tournaments, seasons and Discord auth.',
-    image: 'rainbow-leaderboard.webp',
+    image: 'vantage.webp',
     tags: ['Python 3.12', 'FastAPI', 'PostgreSQL', 'Discord OAuth2'],
   },
   {

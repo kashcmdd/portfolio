@@ -185,14 +185,14 @@ export const discordPresenceData = {
 
 export const projectsData: Project[] = [
   {
-    id: "rainbow-leaderboard",
+    id: "vantage",
     title: "Vantage",
     kind: "Web",
     category: "Competitive Ladder Platform",
     subtitle: "Glicko-2 Ladder for Rainbow Six Communities with Tournaments, Seasons & Discord Auth",
     outcome: "Replaces ad-hoc spreadsheet ladders with a self-hosted, audited ranking platform a community can run itself.",
     description: "A self-hosted competitive ladder for Rainbow Six communities. Runs a Glicko-2 engine, shown as ELO, with provisional ratings, margin-of-victory weighting and inactivity decay across 1v1 through 5v5 formats, wrapped in a season and tournament system with visual bracket generation. Players authenticate through Discord OAuth2 with granular admin roles, and 41 hand-built SVG rank icons carry the leaderboard from Bronze through Champion. Ships with an admin panel (CSV bulk import, match editing, audit log), one-click CSV/JSON export, and a pytest suite.",
-    image: asset("rainbow-leaderboard.webp"),
+    image: asset("vantage.webp"),
     tags: ["Python 3.12", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "Jinja2", "Tailwind CSS", "Discord OAuth2", "APScheduler", "Docker"],
     githubUrl: "https://github.com/kashcmdd/rainbow-leaderboard",
     featured: true,
@@ -368,7 +368,7 @@ export const projectsData: Project[] = [
 const experiencePeriods: Record<string, string> = {
   nebula: 'Oct 2026',
   'kashhcmd-portfolio': 'Sep 2026',
-  'rainbow-leaderboard': 'Jun 2026',
+  vantage: 'Jun 2026',
   melon: 'Jun 2026',
   scriptforge: '2026',
   'discord-music-bot': '2026',
@@ -378,7 +378,7 @@ const experiencePeriods: Record<string, string> = {
 const experienceOrder = [
   'nebula',
   'kashhcmd-portfolio',
-  'rainbow-leaderboard',
+  'vantage',
   'melon',
   'scriptforge',
   'discord-music-bot',
