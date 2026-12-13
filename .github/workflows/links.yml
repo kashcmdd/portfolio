@@ -1,0 +1,24 @@
+# External links rot without anything in this repo changing: a Formspree form
+# is deleted, a repo is renamed, a privacy policy moves. lint, the build and the
+# Playwright suite never leave the origin, so none of them can see it. This runs
+# the check on a schedule and fails loudly instead of waiting for a visitor to
+# find the dead link.
+name: Link check
+
+on:
+  schedule:
+    - cron: '0 13 * * 1' # Mondays, 13:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node scripts/check-links.mjs

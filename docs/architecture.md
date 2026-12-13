@@ -162,9 +162,11 @@ interface MotionPrefValue {
   file, so it ships a plain `src`; journal rows use the 240px `thumb` instead of
   the full banner.
 - `HlsVideoBackground` uses an `IntersectionObserver` (`rootMargin: 200px`) to
-  start playback only when visible, imports `hls.js` dynamically, plays HLS
-  natively on Safari, and falls back to the MP4 `fallbackSource`. It never starts
-  when motion is reduced.
+  start playback only when visible, plays HLS natively on Safari, otherwise
+  imports `hls.js` dynamically, and falls back to the MP4 `fallbackSource` on a
+  native error or a fatal `hls.js` error. Both callers now pass a local,
+  re-encoded MP4 and a poster; under reduced motion the poster paints and no
+  video is requested at all.
 - The hero draws its field in CSS (`.atelier-field`) instead of loading a
   video: one linear wash of light from above plus a vignette. No third-party
   media is fetched for the first screen.

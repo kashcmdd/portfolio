@@ -3,16 +3,33 @@ import type HlsType from 'hls.js';
 import { useMotionPref } from './MotionPrefProvider';
 
 interface HlsVideoBackgroundProps {
+  /**
+   * Optional HLS playlist. Only pass a URL whose playback policy is public: a
+   * signed Mux playback ID answers 403 to every visitor, and the native-Safari
+   * branch below cannot read that error before the element has already failed.
+   */
   hlsSource?: string;
+  /**
+   * Progressive file played when HLS is absent, unsupported or fails. Kept
+   * required in practice: without it a failed HLS load leaves a black panel,
+   * which is what the ambient sections look like when this is left out.
+   */
   fallbackSource?: string;
+  /** A still frame shown before the first frame decodes. */
+  poster?: string;
   className?: string;
   style?: React.CSSProperties;
   flipVertical?: boolean;
 }
 
+// No default source on purpose. Both ambient sections used to inherit a Mux
+// playback ID that was never public, so every visit to either one opened a 403
+// and then fell back — and Safari, which plays HLS natively, had no fallback at
+// all. The sources are now self-hosted in public/video, passed explicitly.
 export const HlsVideoBackground: React.FC<HlsVideoBackgroundProps> = ({
-  hlsSource = 'https://stream.mux.com/Aa02T7oM1wH5Mk5EEVDYhbZ1ChcdhRsS2m1NYyx4Ua1g.m3u8',
-  fallbackSource = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260418_080021_d598092b-c4c2-4e53-8e46-94cf9064cd50.mp4',
+  hlsSource,
+  fallbackSource,
+  poster,
   className = '',
   style,
   flipVertical = false,
@@ -40,8 +57,9 @@ export const HlsVideoBackground: React.FC<HlsVideoBackgroundProps> = ({
 
   useEffect(() => {
     // Reduced motion: never start the stream. The footer keeps its own backdrop,
-    // and pulling 580 kB of HLS to play a clip the visitor asked not to see is
-    // exactly the waste this component was written to avoid elsewhere.
+    // and pulling a video the visitor asked not to see is exactly the waste this
+    // component was written to avoid elsewhere. The poster still paints, so the
+    // section keeps its texture without a single byte of it moving.
     if (!isVisible || reduced) return;
 
     const video = videoRef.current;
@@ -49,18 +67,35 @@ export const HlsVideoBackground: React.FC<HlsVideoBackgroundProps> = ({
 
     let hls: HlsType | null = null;
     let cancelled = false;
+    let usingFallback = false;
 
     const playFallback = () => {
-      if (!fallbackSource) return;
+      if (!fallbackSource || usingFallback) return;
+      usingFallback = true;
       video.src = fallbackSource;
       video.play().catch(() => {});
     };
 
-    // Safari plays HLS natively, so there is no reason to pull in the parser.
-    if (video.canPlayType('application/vnd.apple.mpegurl') && hlsSource) {
+    // Safari reports native HLS support, so it never loads hls.js. That path used
+    // to set the playlist and return, which meant an unreachable playlist left a
+    // blank panel with no recovery. The element's own error event now hands it to
+    // the mp4, the same as a fatal hls.js error does below.
+    if (hlsSource && video.canPlayType('application/vnd.apple.mpegurl')) {
+      const onNativeError = () => playFallback();
+      video.addEventListener('error', onNativeError);
       video.src = hlsSource;
       video.play().catch(() => {});
-      return;
+      return () => {
+        cancelled = true;
+        video.removeEventListener('error', onNativeError);
+      };
+    }
+
+    if (!hlsSource) {
+      playFallback();
+      return () => {
+        cancelled = true;
+      };
     }
 
     void (async () => {
@@ -68,7 +103,7 @@ export const HlsVideoBackground: React.FC<HlsVideoBackgroundProps> = ({
         const { default: Hls } = await import('hls.js');
         if (cancelled) return;
 
-        if (!hlsSource || !Hls.isSupported()) {
+        if (!Hls.isSupported()) {
           playFallback();
           return;
         }
@@ -87,6 +122,8 @@ export const HlsVideoBackground: React.FC<HlsVideoBackgroundProps> = ({
 
         hls.on(Hls.Events.ERROR, (_event, data) => {
           if (data.fatal) {
+            hls?.destroy();
+            hls = null;
             playFallback();
           }
         });
@@ -103,18 +140,29 @@ export const HlsVideoBackground: React.FC<HlsVideoBackgroundProps> = ({
     };
   }, [isVisible, hlsSource, fallbackSource, reduced]);
 
+  if (!hlsSource && !fallbackSource) return null;
+
+  const frame = `absolute min-w-full min-h-full object-cover pointer-events-none transform-gpu ${
+    flipVertical ? 'scale-y-[-1]' : ''
+  } ${className}`;
+
   return (
     <div ref={containerRef} className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
-      {!reduced && (
+      {reduced ? (
+        // Reduced motion keeps the still frame and drops the stream entirely: the
+        // section still has its texture, and the visitor's preference costs them
+        // no video bytes at all.
+        poster ? <img src={poster} alt="" aria-hidden="true" className={frame} style={style} /> : null
+      ) : (
         <video
           ref={videoRef}
           autoPlay
           muted
           loop
           playsInline
-          className={`absolute min-w-full min-h-full object-cover pointer-events-none transform-gpu ${
-            flipVertical ? 'scale-y-[-1]' : ''
-          } ${className}`}
+          preload="none"
+          poster={poster}
+          className={frame}
           style={style}
         />
       )}

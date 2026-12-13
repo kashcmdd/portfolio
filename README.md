@@ -64,6 +64,11 @@ There is no application test framework, so a change is checked four ways:
    `npm run build` first, and `npx playwright install chromium` once per
    machine. On Linux where Playwright's browser lacks system libraries, set
    `PLAYWRIGHT_CHROMIUM_PATH` to a working Chromium.
+5. `npm run check:links` — optional, and the only check that leaves the origin.
+   It fetches every external URL in `src/`, `scripts/` and `index.html` and
+   fails on a 4xx/5xx or a dead host. Run it after touching a repo link, a
+   Formspree form or a privacy-policy URL; `.github/workflows/links.yml` also
+   runs it every Monday so a form can be deleted without the site noticing.
 
 ## Content
 
