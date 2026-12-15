@@ -1,5 +1,6 @@
 {
   "name": "kashhcmd-portfolio",
+  "description": "KashhCMD's dark, animated portfolio and technical journal, built with React, TypeScript, Vite and Tailwind.",
   "private": true,
   "version": "0.0.0",
   "type": "module",
