@@ -21,21 +21,21 @@
     "@vitejs/plugin-react": "^6.3.1",
     "gsap": "^3.15.1",
     "hls.js": "^1.7.5",
-    "lucide-react": "^1.91.0",
-    "motion": "^15.0.2",
+    "lucide-react": "^1.94.0",
+    "motion": "^15.0.3",
     "prismjs": "^1.30.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "vite": "^8.4.2"
+    "vite": "^8.4.4"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "@types/prismjs": "^1.26.6",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "~7.0.2"
+    "typescript": "~7.1.2"
   }
 }
